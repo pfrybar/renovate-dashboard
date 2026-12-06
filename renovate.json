@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "docker:pinDigests", "security:minimumReleaseAgeNpm"],
   "timezone": "America/Chicago",
   "schedule": ["* 0-5 * * *"],
   "packageRules": [
@@ -9,6 +9,17 @@
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "description": "New builds of the pinned base images carry security fixes. CI builds the image before merging, and main publishes it.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "deploy/ holds examples with OWNER placeholders, not images to look up.",
+      "matchFileNames": ["deploy/**"],
+      "enabled": false
     },
     {
       "matchManagers": ["github-actions"],

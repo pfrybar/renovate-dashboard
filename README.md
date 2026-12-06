@@ -164,8 +164,10 @@ npm run build        # dist/web and dist/server/index.mjs
 
 Renovate keeps the npm packages, the Node and Alpine base images and the CI actions up to date. Each update is a pull request that CI typechecks, tests and builds, image included.
 
+- The base images are pinned by digest. New builds of the same tag, which carry security fixes, merge by themselves once CI passes, and the merge publishes a rebuilt image.
+- New npm releases wait three days before Renovate offers them, so a compromised release is usually caught and pulled first.
 - Minor and patch updates to build and test tooling, and minor, patch and digest updates to CI actions, merge by themselves once CI passes.
-- Everything else waits for review: the runtime dependency (Express), the Alpine base image, and any major update.
+- Everything else waits for review: the runtime dependency (Express), a new Alpine release, and any major update.
 - A new Node major waits for approval on the Dependency Dashboard, because the esbuild target in `package.json` has to move with it.
 
 Updates are scheduled between midnight and 6am Central time.
