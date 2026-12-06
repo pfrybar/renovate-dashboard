@@ -160,6 +160,16 @@ npm run build        # dist/web and dist/server/index.mjs
 | `POST /api/runners/:id/run` | Starts the workflow. |
 | `GET /healthz` | Liveness check. |
 
+## Dependency updates
+
+Renovate keeps the npm packages, the Node and Alpine base images and the CI actions up to date. Each update is a pull request that CI typechecks, tests and builds, image included.
+
+- Minor and patch updates to build and test tooling, and minor, patch and digest updates to CI actions, merge by themselves once CI passes.
+- Everything else waits for review: the runtime dependency (Express), the Alpine base image, and any major update.
+- A new Node major waits for approval on the Dependency Dashboard, because the esbuild target in `package.json` has to move with it.
+
+Updates are scheduled between midnight and 6am Central time.
+
 ## Image
 
 `.github/workflows/ci.yml` runs the checks, then builds the image for `linux/amd64` and `linux/arm64` and pushes it to `ghcr.io/<owner>/<repo>`:

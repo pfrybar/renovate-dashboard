@@ -1,4 +1,25 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"]
+  "extends": ["config:recommended"],
+  "timezone": "America/Chicago",
+  "schedule": ["* 0-5 * * *"],
+  "packageRules": [
+    {
+      "description": "Build and test tooling: CI typechecks, tests and builds the app and its image before merging.",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "A Node major changes the runtime in the image and needs the esbuild target in package.json moved with it, so it waits for approval on the dashboard. @types/node follows the same major.",
+      "matchPackageNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
 }
