@@ -177,7 +177,7 @@ Updates are scheduled between midnight and 6am Central time.
 | Trigger | Tags |
 |---|---|
 | Push to `main` | `latest`, `sha-<commit>` |
-| Tag `v1.2.3` | `1.2.3`, `1.2`, `sha-<commit>`, and a [GitHub Release](#release) |
+| Tag `v1.2.3` | `1.2.3`, `1.2`, `sha-<commit>` |
 | Pull request | Built, not pushed |
 
 The image runs as a non-root user (UID 10001), needs no writable filesystem, and contains only the Node binary and the bundled app.
@@ -191,16 +191,3 @@ gh attestation verify oci://ghcr.io/OWNER/renovate-dashboard:latest --repo OWNER
 ```
 
 The command fails if the image was not built by this repository's workflow or was changed afterwards.
-
-## Release
-
-Push a version tag for a commit that is on `main`:
-
-```sh
-git tag v1.2.3
-git push origin v1.2.3
-```
-
-CI runs the checks, publishes the image as `1.2.3` and `1.2`, and then creates the GitHub Release. The release notes give the image to pull and list the changes since the previous release. A tag with a suffix, such as `v1.3.0-rc.1`, is published as a pre-release.
-
-`latest` always follows `main` and is not moved by a release. Pin a version tag to change only when you release.

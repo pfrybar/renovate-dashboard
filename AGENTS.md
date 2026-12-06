@@ -95,12 +95,6 @@ Facts the code depends on:
 - Text from forges (titles, package names, notes) is untrusted. Render it as React text; do not use `dangerouslySetInnerHTML`.
 - The only writes are: editing a dashboard issue body, and dispatching a configured workflow. Keep new writes behind an explicit user action and say so in the README.
 
-## Releasing
-
-- A release is a pushed tag `vMAJOR.MINOR.PATCH` on a commit that is on `main`. The `release` job in `.github/workflows/ci.yml` creates the GitHub Release after the image is published; do not create releases by hand.
-- Do not create or push tags unless asked to.
-- The release step is a shell script inside the workflow. After changing it, extract it and run it with a stand-in `gh` on the `PATH` to check the arguments it would pass.
-
 ## Commit and PR guidelines
 
 - One logical change per commit, with an imperative subject line.
