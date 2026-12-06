@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+node_modules
+dist
+npm-debug.log*
+.env
+.env.*
+deploy
+README.md
+AGENTS.md
+shots
+coverage
+*.log

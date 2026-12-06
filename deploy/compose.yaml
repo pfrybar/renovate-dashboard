@@ -1,0 +1,12 @@
+# Example deployment. The app has no login: publish it only through a reverse
+# proxy that authenticates users, or on a private network.
+services:
+  renovate-dashboard:
+    image: ghcr.io/OWNER/renovate-dashboard:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - '127.0.0.1:8080:8080'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']

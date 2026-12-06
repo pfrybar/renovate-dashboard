@@ -1,0 +1,6 @@
+{
+  // Read by tsx (dev server and tests) for the JSX transform. Type checking uses
+  // the stricter project files in server/, web/ and e2e/: run `npm run typecheck`.
+  "compilerOptions": { "jsx": "react-jsx", "noEmit": true },
+  "include": ["server", "shared", "web", "e2e"]
+}

@@ -1,0 +1,38 @@
+# Example Gitea Actions workflow that runs self-hosted Renovate against Gitea
+# and GitHub. Save it as .gitea/workflows/renovate.yml in the runner repository
+# and point RENOVATE_RUNNERS at it. The `workflow_dispatch` trigger is what lets
+# the dashboard start a run.
+name: Renovate
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  gitea:
+    runs-on: ubuntu-latest
+    container: ghcr.io/renovatebot/renovate:latest
+    steps:
+      - run: renovate
+        env:
+          RENOVATE_PLATFORM: gitea
+          RENOVATE_ENDPOINT: ${{ github.server_url }}
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_GITEA_TOKEN }}
+          RENOVATE_AUTODISCOVER: 'true'
+          # Lets Renovate read release notes and avoids GitHub rate limits.
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_GITHUB_TOKEN }}
+
+  github:
+    runs-on: ubuntu-latest
+    container: ghcr.io/renovatebot/renovate:latest
+    steps:
+      - run: renovate
+        env:
+          RENOVATE_PLATFORM: github
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_GITHUB_TOKEN }}
+          RENOVATE_AUTODISCOVER: 'true'
