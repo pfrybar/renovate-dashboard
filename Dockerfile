@@ -1,5 +1,5 @@
-# syntax=docker/dockerfile:1
-FROM node:24-alpine AS build
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -9,7 +9,7 @@ COPY web ./web
 RUN npm run build
 
 # The server is one bundled file, so the runtime needs only the node binary.
-FROM alpine:3.23 AS runtime
+FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /usr/local/bin/node /usr/local/bin/node
